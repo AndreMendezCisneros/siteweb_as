@@ -19,6 +19,7 @@ export function Header({
   ctaLabel,
   openMenuLabel,
   closeMenuLabel,
+  festive = false,
 }: {
   locale: string;
   nav: readonly NavLink[];
@@ -26,6 +27,7 @@ export function Header({
   ctaLabel: string;
   openMenuLabel: string;
   closeMenuLabel: string;
+  festive?: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -65,11 +67,11 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.25rem]">
-        <Logo href={`/${locale}`} />
+      <Container className="!max-w-[88rem] flex h-16 items-center justify-between gap-4 lg:h-[4.25rem]">
+        <Logo href={`/${locale}`} festive={festive} />
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Principal">
-          {nav.map((link) => {
+          {nav.filter((link) => link.href !== "/").map((link) => {
             const target = localized(link.href);
             const active =
               link.href === "/" ? pathname === `/${locale}` : pathname.startsWith(target);
@@ -77,7 +79,7 @@ export function Header({
               <Link
                 key={link.href}
                 href={target}
-                className={`rounded-[var(--radius-sm)] px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`rounded-[var(--radius-sm)] whitespace-nowrap px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   active
                     ? "bg-primary-soft text-primary"
                     : "text-foreground/80 hover:bg-primary-soft/70 hover:text-primary"
@@ -92,13 +94,13 @@ export function Header({
         <div className="hidden items-center gap-3 xl:flex">
           <SocialNavIcons socials={socials} />
           <LanguageToggle current={locale} />
-          <Button href={localized("/contacto")} variant="primary" className="!py-2.5 !text-[0.8125rem]">
+          <Button href={localized("/contacto")} variant="primary" className="whitespace-nowrap !py-2.5 !text-[0.8125rem]">
             {ctaLabel}
           </Button>
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
-          <SocialNavIcons socials={socials} />
+          <SocialNavIcons socials={socials} className="max-sm:hidden" />
           <LanguageToggle current={locale} />
           <button
             ref={toggleRef}

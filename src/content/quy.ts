@@ -1,7 +1,9 @@
+import { campaign } from "./campaign";
 import type { Dict } from "./es";
 
 export const quy: Dict = {
   locale: "quy",
+  season: campaign.quy,
   site: {
     name: "Asiscole",
     tagline: "Yachay wasiykipaq kamachina plataformam",
@@ -16,6 +18,7 @@ export const quy: Dict = {
     parentBrand: "RYJEC",
     emails: {
       contact: "contacto@ryjec.com",
+      form: "trabajoandre4@gmail.com",
     },
     phone: "+51 949 261 503",
     phones: ["+51 926 764 186", "+51 947 854 586", "+51 900 116 737"],
@@ -61,13 +64,15 @@ export const quy: Dict = {
     closeMenu: "Menúta wichqay",
     available: "Kachkanña",
     comingSoon: "Hamunraq",
+    newLabel: "Musuq",
+    playVideo: "Videota qaway",
     knowMore: "Astawan qaway",
     seeModule: "Módulota qaway",
     enter: "Yaykuy",
     prev: "Ñawpaq",
     next: "Qatiq",
     byRyjec: "RYJEC-pa marcanmi",
-    mockCaption: "Asiscole panelpa cheqaq vista",
+    mockCaption: "Panelpa rikuynin, demostración datoswan",
     notFound: {
       code: "404",
       title: "Página mana tarisqa",
@@ -155,22 +160,56 @@ export const quy: Dict = {
       ],
     },
     {
-      slug: "pagos",
-      name: "Pagos",
-      status: "coming-soon",
-      summary: "Pensiones cobro conceptokuna kamachiy.",
+      slug: "notas",
+      name: "Notas ranking",
+      status: "available",
+      summary: "Makiwan utaq Excelwan notas, semanal ranking, ciclopa promedion.",
       description:
-        "Hamuq módulo pensiones cobro conceptokunapaq. Manam kachkanraqchu, manam kunan funcional hina venderanchikchu.",
-      benefits: ["Pensiones conceptokuna", "Pagos qatikuy", "Administraciónpaq rikuy"],
+        "Notaskunata makiwan utaq Excelmanta churay, áreaman hina rankingta qaway, dirección aprobaptin semanata publicay.",
+      benefits: [
+        "Makiwan utaq Excelwan churay",
+        "Semanal ranking, promedio acumulado",
+        "Familiakunapaq appnipi publicasqa",
+      ],
     },
     {
-      slug: "notas",
-      name: "Notas",
-      status: "coming-soon",
-      summary: "Calificaciones académico consolidado.",
+      slug: "pagos",
+      name: "Pensiones pagokuna",
+      status: "available",
+      summary: "Pensiones, talleres, cobro conceptokuna kamachiy.",
       description:
-        "Hamuq módulo calificaciones académico consolidado. Hamunraq hina rikurin, mana disponible hina.",
-      benefits: ["Calificaciones", "Académico consolidado", "Rolman hina rikuy"],
+        "Pensionesta, tallereskunata, hukkuna cobro conceptokunata qillqay; pi pagasqanña, pi manaraq, chayta qaway.",
+      benefits: [
+        "Sapa yachakuqpa pagon",
+        "Pensiones, talleres, hukkuna conceptos",
+        "Familiakunaman willakuy",
+      ],
+    },
+    {
+      slug: "personal",
+      name: "Personalpa asistencian",
+      status: "available",
+      summary: "Llamkaqkunapa yaykuynin, lluqsiynin, horas extran, justificacionnin.",
+      description:
+        "Yachachiqkunapa, personalpa asistencianta apay: yaykuy, lluqsiy, chinkasqa tiempo, horas extra, justificaciones, reportes.",
+      benefits: [
+        "Equipopa yaykuynin lluqsiynin",
+        "Horas extra, chinkasqa tiempo",
+        "PDF, Excel reportes",
+      ],
+    },
+    {
+      slug: "citas",
+      name: "Tayta-mamawan citas",
+      status: "available",
+      summary: "Apoderadokunawan huñunakuyta programay, qatikuyta waqaychay.",
+      description:
+        "Sistemamanta apoderadokunawan citasta programay, sapa huñunakuypa registronta waqaychay.",
+      benefits: [
+        "Yachakuqwan tinkisqa citas",
+        "Huñunakuykunapa historialnin",
+        "Compromisokunata qatikuy",
+      ],
     },
     {
       slug: "matricula",
@@ -270,8 +309,8 @@ export const quy: Dict = {
     {
       slug: "gestion",
       name: "Gestión",
-      summary: "Sapa p'unchaw llamkay + hamuq administrativo módulos.",
-      features: ["Tukuy Académico", "Pagos (hamunraq)", "Notas (hamunraq)"],
+      summary: "Sapa p'unchaw llamkay, administraciónpas.",
+      features: ["Tukuy Académico", "Pensiones pagokuna", "Notas ranking", "Personal, tayta-mamawan citas"],
     },
     {
       slug: "integral",
@@ -312,7 +351,7 @@ export const quy: Dict = {
       step: "06",
       title: "Wiñachiy",
       description:
-        "Yachay wasi wiñaptin plataformaqa wiñanmi: pagos notasqa hamuqmi kachkanku.",
+        "Yachay wasi wiñaptin plataformaqa wiñanmi: pensiones, notas utaq personalpa asistencianta necesitaspayki yapanki.",
     },
   ],
   audiences: [
@@ -351,30 +390,30 @@ export const quy: Dict = {
     },
     {
       q: "¿Pagos notaswanmi?",
-      a: "Manaraq kachkankuchu. Catálogopi hamuq hina rikurinku. Manam kunan funcional hina venderanchikchu.",
+      a: "Arí. Pensiones pagokuna, notas ranking, personalpa asistencian, tayta-mamawan citas kachkanña. Qallariymanta utaq qhepaman yapayta atinki.",
     },
     {
       q: "¿Ima módulokuna qatimuq?",
-      a: "Pagos, notas, matrícula, yachakuqkuna, yachachiqkuna, aulas horarios — Hamunraq nisqa.",
+      a: "Matrícula, yachakuqkuna, yachachiqkuna, aulas horarios. Hamunraq nisqa kachkanku.",
     },
   ],
   productVisuals: {
     galleryEyebrow: "Producto",
     galleryTitle: "Asiscoleqa ukhunpi kayhina rikurin",
     galleryDescription:
-      "Cheqaq pantallakuna: inicio, asistencia, incidencias, padrón, catálogo, reportes, administración wan tayta-mama portal.",
+      "Sistemapa pantallankuna demostración utaq anonimizasqa datoswan: asistencia, notas, reportes, incidencias, hukkunapas.",
     galleryCaption: "Instituciónman hina personalizable interfaz",
     heroAlt: "Asiscole inicio panel",
     screens: [
       { key: "inicio", label: "Inicio / dashboard" },
       { key: "asistencia", label: "Llegadas control" },
+      { key: "notas", label: "Notas ranking" },
       { key: "tutor", label: "Punkupi escaneo" },
       { key: "incidencia", label: "Incidencias lista" },
       { key: "estudiantes", label: "Yachakuqkuna padrón" },
       { key: "catalogo", label: "Faltas catálogo" },
       { key: "reportes", label: "Reportes" },
       { key: "administrador", label: "Configuración" },
-      { key: "portal", label: "Tayta-mama portal" },
     ],
     carnetTitle: "Yachay wasi marcayuq carnets",
     carnetDescription:
@@ -418,6 +457,12 @@ export const quy: Dict = {
     ],
     note: "Kay sutikunaqa visual personalización ejemplosllam. Manam sitioq producción institucionesmanta aswan clientekunachu.",
   },
+  newModules: {
+    eyebrow: "Musuq kaqkuna",
+    title: "Musuq módulokuna",
+    description: "Planniykiman yapayta atinkiña. Kuska qallarichiy utaq aswan necesitasqaykiwan qallariy.",
+    imageCaption: "Semanal notas, demostración datoswan",
+  },
   home: {
     heroEyebrow: "Asiscole · RYJEC",
     heroVideoTitle: "Asiscole video",
@@ -435,12 +480,12 @@ export const quy: Dict = {
     withItems: [
       "Punkupi escaneo wan direcciónpaq indicadores chaylla p'unchaw.",
       "Autorizasqa portal wan sapallan aplicativo mensajería familiakunapaq.",
-      "Huklla cheqaq willakuy, pagos notaswan wiñananpaq listo (hamuq).",
+      "Huklla cheqaq willakuy, kunanqa pensiones, notas, personalpas kaypi.",
     ],
     modulesEyebrow: "Módulokuna",
     modulesTitle: "Kunanña llamkachiyta atinki",
     modulesDescription:
-      "Soqta módulo producciónpi. Hukkunaqa hamunraq hina rikurinku — manam listo hina venderanchikchu.",
+      "Punkumanta notaskama, pensioneskama. Ruwakuchkaqraqqa sapaqpi rikurin, hamunraq nisqa.",
     methodEyebrow: "Imaynataq llamkan",
     methodTitle: "Sapa etapatapi ima kan",
     methodDescription:
@@ -475,7 +520,7 @@ export const quy: Dict = {
       },
       {
         title: "Yachay wasiwan wiñan",
-        text: "Kunan soqta módulo producciónpi. Pagos notasqa hamuq nisqa, mana vendido nisqa.",
+        text: "Asistenciawan qallariy, hinaspa pensiones, notas, personal utaq citasta necesitaspayki yapay.",
       },
     ],
   },
@@ -644,10 +689,11 @@ export const quy: Dict = {
       generic: "Sasachakuy karqa. WhatsApp 949 261 503-man qillqawayku.",
     },
     success: {
-      title: "Mañakuy qillqasqa",
-      body: "Gratis prueba mañakuyniykita chaskirqaniku. Qatiq pasoqmanta claro kutichisayki.",
-      another: "Huk mañakuyta apachiy",
-      openEmail: "Correoykipi kichay",
+      title: "Huk pasolla faltan: mensajeykita apachimuwayku",
+      body: "Mensajeykiqa listoña, qillqasqayki datoswan. Imaynata apachiyta akllay, chaynallataq kutichisaykiku.",
+      openWhatsapp: "WhatsAppwan apachiy",
+      openEmail: "Correowan apachiy",
+      another: "Formularioman kutiy",
     },
   },
   footer: {

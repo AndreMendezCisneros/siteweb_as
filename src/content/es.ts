@@ -1,5 +1,8 @@
+import { campaign } from "./campaign";
+
 export const es = {
   locale: "es",
+  season: campaign.es,
   site: {
     name: "Asiscole",
     tagline: "Una plataforma para gestionar y conectar tu colegio",
@@ -13,6 +16,7 @@ export const es = {
     parentBrand: "RYJEC",
     emails: {
       contact: "contacto@ryjec.com",
+      form: "trabajoandre4@gmail.com",
     },
     phone: "+51 949 261 503",
     phones: ["+51 926 764 186", "+51 947 854 586", "+51 900 116 737"],
@@ -58,13 +62,15 @@ export const es = {
     closeMenu: "Cerrar menú",
     available: "Disponible",
     comingSoon: "Próximamente",
+    newLabel: "Nuevo",
+    playVideo: "Reproducir video",
     knowMore: "Ver detalle",
     seeModule: "Ver módulo",
     enter: "Entrar",
     prev: "Anterior",
     next: "Siguiente",
     byRyjec: "Una marca de RYJEC",
-    mockCaption: "Vista real del panel Asiscole",
+    mockCaption: "Vista del panel, con datos de demostración",
     notFound: {
       code: "404",
       title: "Página no encontrada",
@@ -152,22 +158,56 @@ export const es = {
       ],
     },
     {
-      slug: "pagos",
-      name: "Pagos",
-      status: "coming-soon" as const,
-      summary: "Gestión de pensiones y conceptos de cobro.",
+      slug: "notas",
+      name: "Notas y ranking",
+      status: "available" as const,
+      summary: "Notas a mano o con Excel, ranking semanal y promedio del ciclo.",
       description:
-        "Módulo futuro para pensiones y conceptos de cobro. No está disponible ni se vende como funcional hoy.",
-      benefits: ["Pensiones y conceptos", "Seguimiento de pagos", "Visibilidad para administración"],
+        "Carga notas a mano o desde Excel, ordena el ranking por área y publica la semana cuando dirección lo aprueba.",
+      benefits: [
+        "Carga manual o desde Excel",
+        "Ranking semanal y promedio acumulado",
+        "Publicación para las familias en la app",
+      ],
     },
     {
-      slug: "notas",
-      name: "Notas",
-      status: "coming-soon" as const,
-      summary: "Calificaciones y consolidado académico.",
+      slug: "pagos",
+      name: "Pensiones y pagos",
+      status: "available" as const,
+      summary: "Control de pensiones, talleres y conceptos de cobro.",
       description:
-        "Módulo futuro de calificaciones y consolidado académico. Aparece como próximamente, no como disponible.",
-      benefits: ["Calificaciones", "Consolidado académico", "Visibilidad por rol"],
+        "Registra pensiones, talleres y otros conceptos de cobro, y revisa quién está al día y quién tiene pagos pendientes.",
+      benefits: [
+        "Estado de pago por estudiante",
+        "Pensiones, talleres y otros conceptos",
+        "Avisos a las familias",
+      ],
+    },
+    {
+      slug: "personal",
+      name: "Asistencia del personal",
+      status: "available" as const,
+      summary: "Entradas, salidas, horas extra y justificaciones del equipo.",
+      description:
+        "Lleva la asistencia de docentes y personal: llegadas, salidas, tiempo perdido, horas extra, justificaciones y reportes.",
+      benefits: [
+        "Llegadas y salidas del equipo",
+        "Horas extra y tiempo perdido",
+        "Reportes en PDF y Excel",
+      ],
+    },
+    {
+      slug: "citas",
+      name: "Citas con padres",
+      status: "available" as const,
+      summary: "Agenda reuniones con apoderados y guarda el seguimiento.",
+      description:
+        "Programa citas con los apoderados desde el sistema y conserva el registro de cada reunión.",
+      benefits: [
+        "Citas vinculadas al estudiante",
+        "Historial de reuniones",
+        "Seguimiento de compromisos",
+      ],
     },
     {
       slug: "matricula",
@@ -267,8 +307,8 @@ export const es = {
     {
       slug: "gestion",
       name: "Gestión",
-      summary: "Operación diaria + módulos administrativos futuros.",
-      features: ["Todo Académico", "Pagos (próximamente)", "Notas (próximamente)"],
+      summary: "Operación diaria y administración.",
+      features: ["Todo Académico", "Pensiones y pagos", "Notas y ranking", "Personal y citas con padres"],
     },
     {
       slug: "integral",
@@ -311,7 +351,7 @@ export const es = {
       step: "06",
       title: "Evolucionar",
       description:
-        "Cuando el colegio crece, la plataforma también: pagos y notas siguen como próximos.",
+        "Cuando el colegio crece, la plataforma también: suma pensiones, notas o asistencia del personal cuando los necesites.",
     },
   ],
   audiences: [
@@ -350,30 +390,30 @@ export const es = {
     },
     {
       q: "¿Incluye pagos y notas?",
-      a: "No están disponibles aún. Aparecen como próximos en el catálogo. No los vendemos como funcionales hoy.",
+      a: "Sí. Pensiones y pagos, notas y ranking, asistencia del personal y citas con padres ya están disponibles. Los puedes incluir desde el inicio o sumarlos después.",
     },
     {
       q: "¿Qué módulos vendrán después?",
-      a: "Pagos, notas, matrícula, alumnos, docentes, aulas y horarios — marcados como Próximamente.",
+      a: "Matrícula, alumnos, docentes, aulas y horarios. Están marcados como Próximamente.",
     },
   ],
   productVisuals: {
     galleryEyebrow: "Producto",
     galleryTitle: "Así se ve Asiscole por dentro",
     galleryDescription:
-      "Pantallas reales del sistema: inicio, asistencia, incidencias, padrón, catálogo, reportes, administración y portal familiar.",
+      "Pantallas del sistema con datos de demostración o anonimizados: asistencia, notas, reportes, incidencias y más.",
     galleryCaption: "Interfaz personalizable por institución",
     heroAlt: "Panel de inicio Asiscole",
     screens: [
       { key: "inicio", label: "Inicio / dashboard" },
       { key: "asistencia", label: "Control de llegadas" },
+      { key: "notas", label: "Notas y ranking" },
       { key: "tutor", label: "Escaneo en puerta" },
       { key: "incidencia", label: "Lista de incidencias" },
       { key: "estudiantes", label: "Padrón de estudiantes" },
       { key: "catalogo", label: "Catálogo de faltas" },
       { key: "reportes", label: "Reportes" },
       { key: "administrador", label: "Configuración" },
-      { key: "portal", label: "Portal de padres" },
     ],
     carnetTitle: "Carnets con la marca de tu colegio",
     carnetDescription:
@@ -417,6 +457,12 @@ export const es = {
     ],
     note: "Los nombres anteriores son ejemplos ilustrativos de personalización visual. No representan clientes adicionales a las instituciones en producción listadas en el sitio.",
   },
+  newModules: {
+    eyebrow: "Novedades",
+    title: "Módulos nuevos",
+    description: "Ya puedes sumarlos a tu plan. Actívalos juntos o empieza por el que más te urge.",
+    imageCaption: "Notas semanales, con datos de demostración",
+  },
   home: {
     heroEyebrow: "Asiscole · RYJEC",
     heroVideoTitle: "Video de Asiscole",
@@ -434,12 +480,12 @@ export const es = {
     withItems: [
       "Escaneo en la puerta e indicadores para dirección el mismo día.",
       "Portal autorizado y mensajería en aplicativo propio para las familias.",
-      "Una sola fuente de verdad, lista para crecer con pagos y notas (próximos).",
+      "Una sola fuente de verdad, que ahora también reúne pensiones, notas y personal.",
     ],
     modulesEyebrow: "Módulos",
     modulesTitle: "Lo que ya puedes usar hoy",
     modulesDescription:
-      "Seis módulos en producción. Lo demás aparece como próximamente — no lo vendemos como listo.",
+      "De la puerta a las notas y las pensiones. Lo que aún está en desarrollo aparece aparte, como próximamente.",
     methodEyebrow: "Cómo funciona",
     methodTitle: "Qué implica cada etapa",
     methodDescription:
@@ -473,7 +519,7 @@ export const es = {
       },
       {
         title: "Crece con el colegio",
-        text: "Hoy seis módulos en producción. Pagos y notas están marcados como próximos, no como vendidos.",
+        text: "Empieza con asistencia y suma pensiones, notas, personal o citas con padres cuando los necesites.",
       },
     ],
   },
@@ -642,10 +688,11 @@ export const es = {
       generic: "Hubo un problema. Escríbenos por WhatsApp al 949 261 503.",
     },
     success: {
-      title: "Solicitud registrada",
-      body: "Recibimos tu solicitud de prueba gratuita. Te responderemos con claridad sobre el siguiente paso.",
-      another: "Enviar otra solicitud",
-      openEmail: "Abrir en tu correo",
+      title: "Falta un paso: envíanos tu mensaje",
+      body: "Ya preparamos tu mensaje con los datos que escribiste. Elige cómo enviarlo y te responderemos por ese medio.",
+      openWhatsapp: "Enviar por WhatsApp",
+      openEmail: "Enviar por correo",
+      another: "Volver al formulario",
     },
   },
   footer: {

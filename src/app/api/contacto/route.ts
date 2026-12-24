@@ -37,6 +37,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, message: "Correo inválido." }, { status: 400 });
   }
 
+  if ([name, email, school, phone].some((v) => v.length > 160) || need.length > 4000) {
+    return NextResponse.json({ ok: false, message: "El mensaje es demasiado largo." }, { status: 400 });
+  }
+
   const subject = encodeURIComponent(`Prueba gratuita Asiscole — ${school}`);
   const lines = [
     `Nombre: ${name}`,
@@ -48,13 +52,14 @@ export async function POST(request: Request) {
     need,
   ].filter(Boolean);
 
-  const mailto = `mailto:${es.site.emails.contact}?subject=${subject}&body=${encodeURIComponent(
+  const mailto = `mailto:${es.site.emails.form}?subject=${subject}&body=${encodeURIComponent(
     lines.join("\n"),
   )}`;
 
-  return NextResponse.json({
-    ok: true,
-    message: "Solicitud recibida.",
-    mailto,
-  });
+  // Este endpoint no guarda ni envía nada: prepara los enlaces para que la persona mande su mensaje.
+  const whatsapp = `https://wa.me/${es.site.whatsappDigits}?text=${encodeURIComponent(
+    [`Hola Asiscole, les escribo desde la web.`, "", ...lines].join("\n"),
+  )}`;
+
+  return NextResponse.json({ ok: true, mailto, whatsapp });
 }

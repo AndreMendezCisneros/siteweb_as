@@ -1,7 +1,9 @@
+import { campaign } from "./campaign";
 import type { Dict } from "./es";
 
 export const en: Dict = {
   locale: "en",
+  season: campaign.en,
   site: {
     name: "Asiscole",
     tagline: "A platform to manage and connect your school",
@@ -15,6 +17,7 @@ export const en: Dict = {
     parentBrand: "RYJEC",
     emails: {
       contact: "contacto@ryjec.com",
+      form: "trabajoandre4@gmail.com",
     },
     phone: "+51 949 261 503",
     phones: ["+51 926 764 186", "+51 947 854 586", "+51 900 116 737"],
@@ -60,13 +63,15 @@ export const en: Dict = {
     closeMenu: "Close menu",
     available: "Available",
     comingSoon: "Coming soon",
+    newLabel: "New",
+    playVideo: "Play video",
     knowMore: "Learn more",
     seeModule: "View module",
     enter: "Enter",
     prev: "Previous",
     next: "Next",
     byRyjec: "A brand by RYJEC",
-    mockCaption: "Live Asiscole panel view",
+    mockCaption: "Panel view, with demo data",
     notFound: {
       code: "404",
       title: "Page not found",
@@ -154,22 +159,56 @@ export const en: Dict = {
       ],
     },
     {
-      slug: "pagos",
-      name: "Payments",
-      status: "coming-soon",
-      summary: "Tuition and billing concepts.",
+      slug: "notas",
+      name: "Grades and ranking",
+      status: "available",
+      summary: "Grades by hand or from Excel, weekly ranking and term average.",
       description:
-        "Future module for tuition and billing. Not available and not sold as functional today.",
-      benefits: ["Tuition and concepts", "Payment tracking", "Visibility for admin"],
+        "Enter grades by hand or from Excel, sort the ranking by area and publish the week once leadership approves it.",
+      benefits: [
+        "Manual or Excel entry",
+        "Weekly ranking and running average",
+        "Published to families in the app",
+      ],
     },
     {
-      slug: "notas",
-      name: "Grades",
-      status: "coming-soon",
-      summary: "Grades and academic consolidation.",
+      slug: "pagos",
+      name: "Tuition and payments",
+      status: "available",
+      summary: "Track tuition, workshops and other charges.",
       description:
-        "Future grades module. Shown as coming soon, not as available.",
-      benefits: ["Grades", "Academic consolidation", "Role-based visibility"],
+        "Record tuition, workshops and other charges, and see who is up to date and who has payments pending.",
+      benefits: [
+        "Payment status per student",
+        "Tuition, workshops and other charges",
+        "Notices to families",
+      ],
+    },
+    {
+      slug: "personal",
+      name: "Staff attendance",
+      status: "available",
+      summary: "Staff arrivals, departures, overtime and justifications.",
+      description:
+        "Track teachers and staff: arrivals, departures, lost time, overtime, justifications and reports.",
+      benefits: [
+        "Staff arrivals and departures",
+        "Overtime and lost time",
+        "PDF and Excel reports",
+      ],
+    },
+    {
+      slug: "citas",
+      name: "Parent meetings",
+      status: "available",
+      summary: "Schedule meetings with guardians and keep the follow-up.",
+      description:
+        "Schedule meetings with guardians from the system and keep a record of each one.",
+      benefits: [
+        "Meetings linked to the student",
+        "Meeting history",
+        "Follow-up on commitments",
+      ],
     },
     {
       slug: "matricula",
@@ -269,8 +308,8 @@ export const en: Dict = {
     {
       slug: "gestion",
       name: "Management",
-      summary: "Daily operations + future admin modules.",
-      features: ["Everything in Academic", "Payments (coming soon)", "Grades (coming soon)"],
+      summary: "Daily operations and administration.",
+      features: ["Everything in Academic", "Tuition and payments", "Grades and ranking", "Staff and parent meetings"],
     },
     {
       slug: "integral",
@@ -313,7 +352,7 @@ export const en: Dict = {
       step: "06",
       title: "Evolve",
       description:
-        "When the school grows, the platform can grow too: payments and grades remain upcoming.",
+        "When the school grows, the platform can grow too: add tuition, grades or staff attendance when you need them.",
     },
   ],
   audiences: [
@@ -352,30 +391,30 @@ export const en: Dict = {
     },
     {
       q: "Does it include payments and grades?",
-      a: "Not yet. They appear as upcoming in the catalog. We do not sell them as functional today.",
+      a: "Yes. Tuition and payments, grades and ranking, staff attendance and parent meetings are available now. Include them from the start or add them later.",
     },
     {
       q: "Which modules come later?",
-      a: "Payments, grades, enrollment, students, teachers, classrooms and schedules — marked Coming soon.",
+      a: "Enrollment, students, teachers, classrooms and schedules. They are marked Coming soon.",
     },
   ],
   productVisuals: {
     galleryEyebrow: "Product",
     galleryTitle: "This is Asiscole inside",
     galleryDescription:
-      "Real screens: home, attendance, incidents, student registry, catalogs, reports, admin and parent portal.",
+      "System screens with demo or anonymized data: attendance, grades, reports, incidents and more.",
     galleryCaption: "Interface customizable per school",
     heroAlt: "Asiscole home dashboard",
     screens: [
       { key: "inicio", label: "Home / dashboard" },
       { key: "asistencia", label: "Arrival control" },
+      { key: "notas", label: "Grades and ranking" },
       { key: "tutor", label: "Gate scanning" },
       { key: "incidencia", label: "Incident list" },
       { key: "estudiantes", label: "Student registry" },
       { key: "catalogo", label: "Fault catalog" },
       { key: "reportes", label: "Reports" },
       { key: "administrador", label: "Settings" },
-      { key: "portal", label: "Parent portal" },
     ],
     carnetTitle: "ID cards with your school brand",
     carnetDescription:
@@ -419,6 +458,12 @@ export const en: Dict = {
     ],
     note: "Names above are illustrative personalization examples. They are not additional production clients beyond the institutions listed on this site.",
   },
+  newModules: {
+    eyebrow: "What's new",
+    title: "New modules",
+    description: "You can add them to your plan now. Turn them on together or start with the most urgent one.",
+    imageCaption: "Weekly grades, with demo data",
+  },
   home: {
     heroEyebrow: "Asiscole · RYJEC",
     heroVideoTitle: "Asiscole video",
@@ -436,12 +481,12 @@ export const en: Dict = {
     withItems: [
       "Gate scanning and indicators for leadership the same day.",
       "Authorized portal and messaging in a dedicated app for families.",
-      "A single source of truth, ready to grow with payments and grades (upcoming).",
+      "A single source of truth, which now also covers tuition, grades and staff.",
     ],
     modulesEyebrow: "Modules",
     modulesTitle: "What you can use today",
     modulesDescription:
-      "Six modules in production. Everything else is marked coming soon — we do not sell it as ready.",
+      "From the gate to grades and tuition. Anything still in development is listed separately as coming soon.",
     methodEyebrow: "How it works",
     methodTitle: "What each stage involves",
     methodDescription:
@@ -474,7 +519,7 @@ export const en: Dict = {
       },
       {
         title: "Grows with the school",
-        text: "Six modules in production today. Payments and grades are marked upcoming, not sold.",
+        text: "Start with attendance and add tuition, grades, staff or parent meetings when you need them.",
       },
     ],
   },
@@ -643,10 +688,11 @@ export const en: Dict = {
       generic: "Something went wrong. Write to us on WhatsApp at 949 261 503.",
     },
     success: {
-      title: "Request received",
-      body: "We received your free trial request. We will reply with clarity about the next step.",
-      another: "Send another request",
-      openEmail: "Open in your email",
+      title: "One step left: send us your message",
+      body: "Your message is ready with the details you entered. Choose how to send it and we will reply the same way.",
+      openWhatsapp: "Send on WhatsApp",
+      openEmail: "Send by email",
+      another: "Back to the form",
     },
   },
   footer: {
